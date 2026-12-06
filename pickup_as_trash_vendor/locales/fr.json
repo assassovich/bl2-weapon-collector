@@ -1,0 +1,14 @@
+{
+  "mod.name": "PickupAsTrash — Achats et butin",
+  "mod.description": "Appuyez sur la touche d’action secondaire (Q par défaut) pour acheter l’équipement sélectionné comme camelote. En solo, maintenez-la pour ramasser l’équipement à proximité ou le butin d’un coffre ouvert. En LAN, seul l’hôte peut vider un coffre en une fois ; les invités ramassent les objets un à un. Nécessite PickupAsTrash.",
+  "radius.name": "Rayon de ramassage groupé",
+  "radius.tip": "Distance maximale de ramassage en unités de jeu en maintenant la touche d’action secondaire.",
+  "salvage.name": "Démonter automatiquement le butin ramassé",
+  "salvage.tip": "Weapon Collector démonte uniquement l’équipement ramassé pendant cet appui, même si ses pièces sont déjà connues. La camelote déjà dans le sac et les objets protégés restent intacts.",
+  "on": "Oui",
+  "off": "Non",
+  "buy.hint": "Acheter comme camelote",
+  "hud.title": "PickupAsTrash",
+  "hud.totals": "Dans le sac : {kept}. Démontés : {dismantled}. Nouvelles pièces : {parts}.",
+  "hud.unconfirmed": "Démontage automatique arrêté : le jeu n’a pas confirmé l’opération."
+}

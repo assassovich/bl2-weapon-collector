@@ -1,0 +1,5 @@
+* text=auto
+/weapon_collector/** -text
+/pickup_as_trash_vendor/** -text
+*.jpg binary
+*.png binary

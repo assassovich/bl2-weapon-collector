@@ -1,0 +1,14 @@
+{
+  "mod.name": "PickupAsTrash — Shop & Loot",
+  "mod.description": "Press Secondary Use (Q by default) to buy the selected gear as trash. Hold it to collect nearby gear or loot from one open chest in solo play. The LAN host can collect from an open chest; LAN guests use single pickup. Requires PickupAsTrash.",
+  "radius.name": "Bulk pickup radius",
+  "radius.tip": "Maximum pickup distance while holding Secondary Use, in game units.",
+  "salvage.name": "Auto-dismantle newly picked-up gear",
+  "salvage.tip": "Weapon Collector dismantles only gear collected during the hold, even if all its parts are known. Existing trash and protected items are left alone.",
+  "on": "On",
+  "off": "Off",
+  "buy.hint": "Buy as trash",
+  "hud.title": "PickupAsTrash",
+  "hud.totals": "Kept: {kept}. Dismantled: {dismantled}. New parts: {parts}.",
+  "hud.unconfirmed": "Auto-dismantling stopped: the game did not confirm the operation."
+}

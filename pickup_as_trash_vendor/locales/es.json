@@ -1,0 +1,14 @@
+{
+  "mod.name": "PickupAsTrash: Compras y botín",
+  "mod.description": "Pulsa la tecla de acción secundaria (Q por defecto) para comprar como chatarra el equipo seleccionado. En solitario, mantenla pulsada para recoger equipo cercano o el botín de un cofre abierto. En LAN, solo el anfitrión puede vaciar un cofre de una vez; los invitados recogen los objetos de uno en uno. Requiere PickupAsTrash.",
+  "radius.name": "Radio de recogida en grupo",
+  "radius.tip": "Distancia máxima de recogida en unidades del juego mientras mantienes pulsada la tecla de acción secundaria.",
+  "salvage.name": "Desmontar automáticamente el equipo recogido",
+  "salvage.tip": "Weapon Collector solo desmonta el equipo recogido mientras mantienes pulsada la tecla, aunque ya conozcas todas sus piezas. No toca la chatarra que ya tenías ni los objetos protegidos.",
+  "on": "Sí",
+  "off": "No",
+  "buy.hint": "Comprar como chatarra",
+  "hud.title": "PickupAsTrash",
+  "hud.totals": "En la mochila: {kept}. Desmontados: {dismantled}. Piezas nuevas: {parts}.",
+  "hud.unconfirmed": "Desmontaje automático detenido: el juego no confirmó la operación."
+}

@@ -1,0 +1,14 @@
+{
+  "mod.name": "PickupAsTrash：購入と回収",
+  "mod.description": "サブアクションキー（初期設定はQ）で、選択中の装備をジャンクとして購入できます。ソロでは長押しで、周囲の装備か開いた宝箱1個の中身をまとめて拾えます。LANではホストのみ宝箱から一括回収でき、ゲストは1個ずつ拾います。PickupAsTrashが必要です。",
+  "radius.name": "一括回収の範囲",
+  "radius.tip": "サブアクションキーを長押ししたときの最大回収距離（ゲーム内単位）。",
+  "salvage.name": "拾った装備を自動分解",
+  "salvage.tip": "Weapon Collectorは、長押し中に拾った装備だけを分解します。すべてのパーツが登録済みでも分解します。以前から持っているジャンクや保護対象のアイテムは分解しません。",
+  "on": "オン",
+  "off": "オフ",
+  "buy.hint": "ジャンクとして購入",
+  "hud.title": "PickupAsTrash",
+  "hud.totals": "所持：{kept}。分解：{dismantled}。新規パーツ：{parts}。",
+  "hud.unconfirmed": "処理を確認できなかったため、自動分解を停止しました。"
+}

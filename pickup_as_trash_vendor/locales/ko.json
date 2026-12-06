@@ -1,0 +1,14 @@
+{
+  "mod.name": "PickupAsTrash — 구매 및 수집",
+  "mod.description": "보조 사용 키(기본값 Q)를 누르면 선택한 장비를 잡동사니로 구매합니다. 솔로 플레이에서는 길게 눌러 주변 장비나 열린 상자 하나의 전리품을 한꺼번에 줍습니다. LAN에서는 호스트만 열린 상자에서 한꺼번에 주울 수 있으며, 게스트는 하나씩 줍습니다. PickupAsTrash가 필요합니다.",
+  "radius.name": "일괄 수집 범위",
+  "radius.tip": "보조 사용 키를 길게 누를 때 적용되는 최대 수집 거리(게임 내 단위)입니다.",
+  "salvage.name": "방금 주운 장비 자동 분해",
+  "salvage.tip": "Weapon Collector는 키를 누르고 있는 동안 주운 장비만 분해합니다. 부품을 이미 모두 알고 있어도 분해합니다. 기존 잡동사니와 보호된 아이템은 그대로 둡니다.",
+  "on": "켜기",
+  "off": "끄기",
+  "buy.hint": "잡동사니로 구매",
+  "hud.title": "PickupAsTrash",
+  "hud.totals": "가방: {kept}개. 분해: {dismantled}개. 새 부품: {parts}개.",
+  "hud.unconfirmed": "게임에서 처리 결과를 확인할 수 없어 자동 분해를 중단했습니다."
+}

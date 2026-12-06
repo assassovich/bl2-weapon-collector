@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+/dist/
+*.sdkmod
+*.sav
+*.bak
+*.dmp
+*.mdmp
+*.log
+.env
+.env.*
+/settings/
+/work/

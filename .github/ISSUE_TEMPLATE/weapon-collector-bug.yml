@@ -1,0 +1,47 @@
+name: Weapon Collector bug report
+description: Report a workshop, wishlist, salvage or crash issue.
+title: '[Bug]: '
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is public. Do not attach saves, full game logs, screenshots with identifying information, or memory dumps.
+        Weapon Collector runs locally and never submits reports for you.
+  - type: input
+    id: version
+    attributes:
+      label: Weapon Collector version
+      placeholder: '0.8.9'
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Session mode
+      options:
+        - Solo
+        - Co-op host
+        - Co-op guest
+        - Main menu
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: What happened and how can we reproduce it?
+      description: Include the last action, expected result and actual result. If relevant, mention the weapon or item model, slot and whether it was equipped.
+    validations:
+      required: true
+  - type: textarea
+    id: report
+    attributes:
+      label: Local diagnostic report (optional)
+      description: |
+        Mods → Weapon Collector → View crash report → Save local report. Review the TXT before attaching or pasting it here.
+        If the reporter was off, try turning on “Crash diagnostics (local)” before reproducing on a backup. Never attach a .dmp or .mdmp.
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment and relevant mods (optional)
+      description: Windows or Proton, SDK version, and any mods that may affect the same action. Do not include personal paths, server addresses or account IDs.
