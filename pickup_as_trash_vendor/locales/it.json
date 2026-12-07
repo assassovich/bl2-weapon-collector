@@ -1,13 +1,14 @@
 {
   "mod.name": "PickupAsTrash — Acquisti e bottino",
-  "mod.description": "Premi il tasto dell’azione secondaria (Q per impostazione predefinita) per comprare come rottame l’equipaggiamento selezionato. In singolo, tienilo premuto per raccogliere l’equipaggiamento vicino o il bottino di un forziere aperto. In LAN, solo l’host può svuotare un forziere in una volta; gli ospiti raccolgono un oggetto alla volta. Richiede PickupAsTrash.",
+  "mod.description": "Azione secondaria: raccogli come rottame. In singolo: compra un oggetto o tieni premuto per la raccolta.",
   "radius.name": "Raggio di raccolta multipla",
   "radius.tip": "Distanza massima di raccolta, in unità di gioco, tenendo premuto il tasto dell’azione secondaria.",
-  "salvage.name": "Smonta automaticamente il bottino raccolto",
-  "salvage.tip": "Weapon Collector smonta solo l’equipaggiamento raccolto mentre tieni premuto il tasto, anche se conosci già tutti i componenti. I rottami già nello zaino e gli oggetti protetti non vengono toccati.",
+  "salvage.name": "Smontaggio automatico",
+  "salvage.tip": "Weapon Collector smonta solo il bottino raccolto tenendo premuto, anche se i componenti sono già noti.",
   "on": "Sì",
   "off": "No",
   "buy.hint": "Compra come rottame",
+  "pickup.hint": "Raccogli come rottame",
   "hud.title": "PickupAsTrash",
   "hud.totals": "Nello zaino: {kept}. Smontati: {dismantled}. Nuovi componenti: {parts}.",
   "hud.unconfirmed": "Smontaggio automatico interrotto: il gioco non ha confermato l’operazione."

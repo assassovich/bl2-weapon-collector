@@ -1,13 +1,14 @@
 {
   "mod.name": "PickupAsTrash – Kauf und Beute",
-  "mod.description": "Drücke die sekundäre Interaktion (standardmäßig Q), um die gewählte Ausrüstung als Schrott zu kaufen. Halte die Taste im Einzelspiel, um Ausrüstung in der Nähe oder Beute aus einer offenen Truhe aufzunehmen. Im LAN kann nur der Host eine offene Truhe auf einmal leeren; Gäste heben einzeln auf. Benötigt PickupAsTrash.",
+  "mod.description": "Sekundäre Interaktion: als Schrott aufheben. Solo: im Laden kaufen, zum Sammeln gedrückt halten.",
   "radius.name": "Radius für Sammelaufnahme",
   "radius.tip": "Maximale Entfernung in Spieleinheiten beim Halten der Taste für die sekundäre Interaktion.",
-  "salvage.name": "Neue Beute automatisch zerlegen",
-  "salvage.tip": "Weapon Collector zerlegt nur beim Halten der Taste aufgenommene Ausrüstung, auch wenn ihre Teile bereits bekannt sind. Alter Schrott und geschützte Gegenstände bleiben erhalten.",
+  "salvage.name": "Automatisch zerlegen",
+  "salvage.tip": "Weapon Collector zerlegt nur beim Halten gesammelte Beute, auch wenn ihre Teile schon bekannt sind.",
   "on": "An",
   "off": "Aus",
   "buy.hint": "Als Schrott kaufen",
+  "pickup.hint": "Als Schrott aufheben",
   "hud.title": "PickupAsTrash",
   "hud.totals": "Im Rucksack: {kept}. Zerlegt: {dismantled}. Neue Teile: {parts}.",
   "hud.unconfirmed": "Automatisches Zerlegen gestoppt: Das Spiel hat den Vorgang nicht bestätigt."

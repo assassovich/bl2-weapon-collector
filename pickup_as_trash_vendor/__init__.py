@@ -1,18 +1,19 @@
-"""Store and batch add-on for Tominator's original PickupAsTrash."""
-from mods_base import Game, ModType, build_mod, get_ordered_mod_list, get_pc, hook
+"""Standalone pickup as trash, shop shortcuts and local batch collection."""
+from mods_base import Game, ModType, build_mod, get_pc, hook
 import unrealsdk
 from unrealsdk import logging
 from unrealsdk.hooks import Block, Type, prevent_hooking_direct_calls
 
-from . import bulk, i18n
+from . import bulk, i18n, single
 from .shop_logic import GEAR, Item, Purchase, can_route, with_purchase_hint
 
 TAG = "[PickupAsTrash Vendor]"
 _current = None
 
 
-def _enabled():
-    return any(m.name == "PickupAsTrash" and m.is_enabled for m in get_ordered_mod_list())
+def _reset():
+    single.reset()
+    bulk.reset()
 
 
 def _snapshot(inv):
@@ -53,7 +54,7 @@ _current_window = [0]
 
 
 def _offer(movie, owner):
-    if not bulk.solo(owner) or movie.OwnerInventoryPawn != owner.Pawn or not _enabled():
+    if not bulk.solo(owner) or movie.OwnerInventoryPawn != owner.Pawn:
         return None
     shop_mode = movie.GetCurrentShopMode(0, 0)[1]
     selected = movie.GetSelectedThing()
@@ -150,7 +151,8 @@ mod = build_mod(
     mod_type=ModType.Standard,
     auto_enable=True,
     options=[bulk.RADIUS, bulk.SALVAGE],
-    hooks=[input_key, native_buy, receipt, purchase_hint, bulk.hold_key, bulk.hold_tick],
-    on_disable=bulk.reset,
+    hooks=[input_key, native_buy, receipt, purchase_hint, single.pickup_hint, single.pickup_one, single.pickup_tick,
+           bulk.hold_key, bulk.hold_tick],
+    on_disable=_reset,
 )
 apply_locale(_initial)

@@ -1,0 +1,10 @@
+{
+  "mod.name": "隨身倉庫",
+  "mod.description": "用快捷鍵開啟銀行與共用儲藏箱。",
+  "key.bank": "開啟銀行",
+  "help.bank": "開啟目前角色的銀行。",
+  "key.stash": "開啟共用儲藏箱",
+  "help.stash": "開啟所有角色共用的儲藏箱。",
+  "error.assets": "這裡無法使用倉庫。",
+  "error.open": "無法開啟倉庫，請再試一次。"
+}

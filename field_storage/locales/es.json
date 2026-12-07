@@ -1,0 +1,10 @@
+{
+  "mod.name": "Almacén de campaña",
+  "mod.description": "Abre el banco y el alijo compartido con atajos.",
+  "key.bank": "Abrir el banco",
+  "help.bank": "Abre el banco de tu personaje.",
+  "key.stash": "Abrir el alijo",
+  "help.stash": "Abre el alijo compartido por tus personajes.",
+  "error.assets": "El almacén no está disponible aquí.",
+  "error.open": "No se pudo abrir el almacén. Inténtalo otra vez."
+}

@@ -1,0 +1,10 @@
+{
+  "mod.name": "Feldlager — Bank & Versteck",
+  "mod.description": "Bank und gemeinsames Versteck per Taste öffnen.",
+  "key.bank": "Bank öffnen",
+  "help.bank": "Öffnet die Bank deines Charakters.",
+  "key.stash": "Versteck öffnen",
+  "help.stash": "Öffnet das gemeinsame Versteck deiner Charaktere.",
+  "error.assets": "Das Lager ist hier nicht verfügbar.",
+  "error.open": "Das Lager ließ sich nicht öffnen. Versuch es erneut."
+}

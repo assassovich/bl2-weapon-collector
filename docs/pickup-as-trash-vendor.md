@@ -1,13 +1,17 @@
 # PickupAsTrash: Shop & Loot
 
-An add-on to Tominator's original PickupAsTrash for **Borderlands 2**. Tap **Secondary Use** to buy the selected gear as trash, or hold it in the world to collect gear in batches. With Weapon Collector enabled, the add-on can dismantle only the gear collected during that hold and put its parts in your collection.
+A standalone mod for **Borderlands 2**. Tap **Secondary Use** to pick up the gear you are aiming at as trash. In solo play, tap it in a shop to buy one item as trash, or hold it in the world to collect nearby gear. With Weapon Collector enabled, the mod can dismantle only the gear collected during that hold and put its parts in your collection.
 
 ## Install
 
 1. Install the [Willow2 Python SDK](https://bl-sdk.github.io/willow2-mod-db/).
-2. Install [Tominator's original PickupAsTrash](https://bl-sdk.github.io/willow2-mod-db/mods/pickupastrash/) and its [Enums](https://bl-sdk.github.io/willow2-mod-db/mods/enums/) and [Structs](https://bl-sdk.github.io/willow2-mod-db/mods/structs/) libraries. Follow their ZIP installation instructions. The original must remain installed and enabled; this add-on does not replace it.
-3. With the game closed, put [`pickup_as_trash_vendor.sdkmod`](https://github.com/assassovich/bl2-weapon-collector/releases/download/pickup-as-trash-vendor-v1.4.0/pickup_as_trash_vendor.sdkmod) in `sdk_mods`. **Do not unzip or rename this file.** Restart and enable **PickupAsTrash — Shop & Loot** in **Mods**. Its name can be translated to match your game language.
-4. For automatic dismantling only: also install and enable [Weapon Collector](weapon-collector.md). Buying and batch pickup work without it.
+2. If the older [PickupAsTrash by Tominator](https://bl-sdk.github.io/willow2-mod-db/mods/pickupastrash/) is enabled, disable it in **Mods**; otherwise it handles the same key. You do not need to uninstall it or its libraries. Shop & Loot does not require them.
+3. With the game closed, put [`pickup_as_trash_vendor.sdkmod`](https://github.com/assassovich/bl2-weapon-collector/releases/download/pickup-as-trash-vendor-v1.4.3/pickup_as_trash_vendor.sdkmod) in `sdk_mods`, replacing the older file of the same name. **Do not unzip or rename it.** Restart and enable **PickupAsTrash — Shop & Loot** in **Mods**. The display name, options, hints and notices follow the game's language.
+4. For automatic dismantling only: also install and enable [Weapon Collector](weapon-collector.md). Pickup and purchases work without it.
+
+## Tap: pick up one item as trash
+
+Aim at a piece of gear within normal pickup range. Look for **Pick up as trash** below the normal pickup prompt. It shows the game's **Secondary Use** binding (**Q** by default) and is hidden when there is no room in the backpack. Tap the shown key; once the game delivers the item to your backpack, the mod marks it as trash. This does not dismantle the item. Normal pickup is unchanged.
 
 ## Tap: buy one item as trash
 
@@ -23,14 +27,18 @@ An add-on to Tominator's original PickupAsTrash for **Borderlands 2**. Tap **Sec
 
 1. In solo play, stand near some dropped gear, or open a chest and aim at the loot inside it. Hold **Secondary Use**. For a chest, the hold targets one open container; unrelated drops beside it are left alone.
 2. With automatic dismantling **off**, new items stay in your backpack marked as trash. **Bulk pickup radius** changes how far the add-on looks.
-3. To dismantle new pickups as you collect them, enable **Auto-dismantle newly picked-up gear** in the add-on's options and enable **Weapon Collector**. Start with at least one free backpack slot. The add-on can reuse that slot while you keep holding. Gear collected during the hold can be destroyed even if it yields no new parts; existing trash in your backpack is left alone.
-4. **Release the key** to stop. The HUD reports items kept, items dismantled, and new parts. A tap on a single drop still uses the original PickupAsTrash action.
+3. To dismantle new pickups as you collect them, enable **Auto-dismantle loot** in the add-on's options and enable **Weapon Collector**. Start with at least one free backpack slot. The add-on can reuse that slot while you keep holding. Gear collected during the hold can be destroyed even if it yields no new parts; existing trash in your backpack and protected items are left alone.
+4. **Release the key** to stop. The HUD reports items kept, items dismantled, and new parts.
 
 ![In-game HUD showing how many pickups were kept or dismantled and how many new parts were unlocked.](images/pickup-as-trash-vendor/bulk-hud.jpg)
 
 ## Co-op and troubleshooting
 
-- LAN support is experimental. If the game recognizes a LAN session, the add-on enables bulk pickup **from an open chest on the host only**. It does not add floor batches or the shop shortcut in LAN. Guests do not get this add-on's batch actions. Public online play is outside this add-on's scope.
-- If the key differs, check **Secondary Use** in the game's keyboard bindings. If the buying hint is missing, check that both mods are enabled, you are in solo play, and you have selected gear rather than ammo or health.
+- Single pickup was verified as a LAN guest with an unmodded host. It uses the game's standard pickup request; the mod marks the item only after it arrives in your backpack. Public matchmaking has not been validated. Bulk pickup and auto-dismantling are disabled for guests and in public play. The experimental open-chest bulk mode is limited to a recognized LAN host; buying as trash is solo only.
+- If the key differs, check **Secondary Use** in the game's keyboard bindings. If the buying hint is missing, check that Shop & Loot is enabled, you are in solo play, and you have selected gear rather than ammo or health.
 - If gear is being kept instead of dismantled, check the add-on's auto-dismantle option and that Weapon Collector is enabled. Dismantling is destructive; back up your saves before turning it on.
 - For add-on bugs, use [GitHub Issues](https://github.com/assassovich/bl2-weapon-collector/issues). The original PickupAsTrash and its libraries are distributed separately by their authors.
+
+## Startup crashes with Bank & Stash Anywhere (BASA)
+
+In our test setup, BL2 sometimes crashed while legacy [BASA 1.0.3](https://bl-sdk.github.io/willow2-mod-db/mods/bankstashanywherebasa/) loaded `Glacial_P` during startup. The same crash was reproduced before Shop & Loot was imported, so **a direct conflict between the two mods was not confirmed**. If your game crashes before the main menu with BASA enabled, try starting with BASA disabled. [Field Storage](field-storage.md) is a separate alternative for the bank and stash shortcuts; it does not load `Glacial_P`.

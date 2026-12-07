@@ -1,0 +1,10 @@
+{
+  "mod.name": "Field Storage — Bank & Stash",
+  "mod.description": "Open the bank and shared stash with shortcuts.",
+  "key.bank": "Open bank",
+  "help.bank": "Open your character's bank.",
+  "key.stash": "Open shared stash",
+  "help.stash": "Open the stash shared by your characters.",
+  "error.assets": "Storage is unavailable here.",
+  "error.open": "Could not open storage. Try again."
+}

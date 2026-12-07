@@ -1,0 +1,10 @@
+{
+  "mod.name": "Banque et réserve nomades",
+  "mod.description": "Des raccourcis pour la banque et la réserve commune.",
+  "key.bank": "Ouvrir la banque",
+  "help.bank": "Ouvre la banque de votre personnage.",
+  "key.stash": "Ouvrir la réserve",
+  "help.stash": "Ouvre la réserve commune à vos personnages.",
+  "error.assets": "Le stockage est indisponible ici.",
+  "error.open": "Impossible d’ouvrir le stockage. Réessayez."
+}

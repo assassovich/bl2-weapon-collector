@@ -1,4 +1,4 @@
-"""Build both installable Willow2 Python SDK packages from this checkout."""
+"""Build the three installable Willow2 Python SDK packages from this checkout."""
 import argparse
 import hashlib
 import json
@@ -8,7 +8,7 @@ from tempfile import NamedTemporaryFile
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
-PACKAGES = ("weapon_collector", "pickup_as_trash_vendor")
+PACKAGES = ("weapon_collector", "pickup_as_trash_vendor", "field_storage")
 
 
 def build(package: str, outdir: Path) -> Path:

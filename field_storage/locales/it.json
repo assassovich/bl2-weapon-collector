@@ -1,0 +1,10 @@
+{
+  "mod.name": "Deposito da campo",
+  "mod.description": "Apri banca e riserva comune con i tasti rapidi.",
+  "key.bank": "Apri la banca",
+  "help.bank": "Apre la banca del tuo personaggio.",
+  "key.stash": "Apri la riserva",
+  "help.stash": "Apre la riserva condivisa dai tuoi personaggi.",
+  "error.assets": "Il deposito non è disponibile qui.",
+  "error.open": "Impossibile aprire il deposito. Riprova."
+}

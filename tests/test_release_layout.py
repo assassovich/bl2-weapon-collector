@@ -8,7 +8,11 @@ from pathlib import Path
 from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
-PACKAGES = {"weapon_collector": 42, "pickup_as_trash_vendor": 14}
+PACKAGES = {
+    "weapon_collector": (42, "weapon-collector"),
+    "pickup_as_trash_vendor": (15, "pickup-as-trash-vendor"),
+    "field_storage": (13, "field-storage"),
+}
 
 
 class ReleaseLayout(unittest.TestCase):
@@ -22,7 +26,7 @@ class ReleaseLayout(unittest.TestCase):
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertEqual(set(p.stem for p in output.glob("*.sdkmod")), set(PACKAGES))
             before = {p.name: p.read_bytes() for p in output.glob("*.sdkmod")}
-            for name, count in PACKAGES.items():
+            for name, (count, tag_prefix) in PACKAGES.items():
                 path = output / f"{name}.sdkmod"
                 with self.subTest(package=name), ZipFile(path) as archive:
                     self.assertIsNone(archive.testzip())
@@ -32,7 +36,8 @@ class ReleaseLayout(unittest.TestCase):
                     self.assertIn(f"{name}/__init__.py", files)
                     manifest = tomllib.loads(archive.read(f"{name}/pyproject.toml").decode())
                     self.assertEqual(manifest["tool"]["sdkmod"]["supported_games"], ["BL2"])
-                    self.assertTrue(manifest["tool"]["sdkmod"]["download"].endswith(f"/{name}.sdkmod"))
+                    version = manifest["project"]["version"]
+                    self.assertTrue(manifest["tool"]["sdkmod"]["download"].endswith(f"/download/{tag_prefix}-v{version}/{name}.sdkmod"))
                     for f in files:
                         data = archive.read(f)
                         self.assertEqual(data, (ROOT / f).read_bytes())

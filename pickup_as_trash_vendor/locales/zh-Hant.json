@@ -1,13 +1,14 @@
 {
   "mod.name": "PickupAsTrash — 購買與拾取",
-  "mod.description": "按下次要使用鍵（預設為 Q），即可將選中的裝備當作廢品購買。單人遊戲中，長按可拾取附近裝備，或一次取走一個已開啟寶箱內的裝備。區域網路中，只有房主可以從開啟的寶箱批次拾取，訪客仍須逐件拾取。需要 PickupAsTrash。",
+  "mod.description": "按次要使用鍵將裝備當作廢品拾取。單人時可在商店購買一件，或在場景中長按批次拾取。",
   "radius.name": "批次拾取範圍",
   "radius.tip": "長按次要使用鍵時的最大拾取距離，以遊戲內單位計算。",
-  "salvage.name": "自動拆解剛拾取的裝備",
-  "salvage.tip": "Weapon Collector 只會拆解此次長按期間拾取的裝備，即使已收錄所有零件也會拆解。原有廢品和受保護的物品不受影響。",
+  "salvage.name": "自動拆解拾取裝備",
+  "salvage.tip": "Weapon Collector 只拆解長按期間拾取的裝備，即使所有零件都已收錄。",
   "on": "開",
   "off": "關",
   "buy.hint": "當作廢品購買",
+  "pickup.hint": "當作廢品拾取",
   "hud.title": "PickupAsTrash",
   "hud.totals": "背包內：{kept}。已拆解：{dismantled}。新零件：{parts}。",
   "hud.unconfirmed": "遊戲未確認操作，已停止自動拆解。"

@@ -7,6 +7,7 @@ import string
 import sys
 import tempfile
 import tomllib
+import unicodedata
 import unittest
 from pathlib import Path
 from zipfile import ZipFile
@@ -21,7 +22,7 @@ EXPECTED = {
     'TWN': ('zh-Hant', '當作廢品購買'),
 }
 REQUIRED = {'mod.name', 'mod.description', 'radius.name', 'radius.tip',
-            'salvage.name', 'salvage.tip', 'on', 'off', 'buy.hint', 'hud.title',
+            'salvage.name', 'salvage.tip', 'on', 'off', 'buy.hint', 'pickup.hint', 'hud.title',
             'hud.totals', 'hud.unconfirmed'}
 
 
@@ -62,6 +63,17 @@ class LocaleContract(unittest.TestCase):
                 self.assertTrue(msg.strip())
                 fields = {field for _, field, _, _ in string.Formatter().parse(msg) if field is not None}
                 self.assertEqual(fields, {'kept', 'dismantled', 'parts'} if key == 'hud.totals' else set(), (locale, key))
+
+    def test_mods_menu_copy_stays_within_the_measured_layout_budget(self):
+        # The stock options view shows three description lines and puts the toggle
+        # arrows beside the label. These conservative budgets guard against the old
+        # clipping/overlap; the actual proportional layout is checked in-game.
+        for locale, messages in self.docs.items():
+            for key, budget in {'mod.description': 112, 'salvage.name': 24, 'salvage.tip': 112}.items():
+                with self.subTest(locale=locale, key=key):
+                    columns = sum(2 if unicodedata.east_asian_width(c) in 'FW' else 1
+                                  for c in messages[key])
+                    self.assertLessEqual(columns, budget)
 
     def test_native_language_selection_and_fallback(self):
         for code, (locale, hint) in EXPECTED.items():

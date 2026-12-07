@@ -1,4 +1,4 @@
-"""Keyboard Secondary Use: keep the legacy tap; process bounded waves while held."""
+"""Keyboard Secondary Use: process bounded waves while held."""
 from collections import Counter
 from types import SimpleNamespace
 from time import monotonic
@@ -301,9 +301,8 @@ def hold_key(_ui, args, _ret, _func):
         return
     if event != 0 or bool(args.bGamepad):
         return
-    from . import _enabled
     pc = get_pc(possibly_loading=True)
-    if not pc or not _enabled() or not foreground() or key != secondary_key(pc).casefold():
+    if not pc or not foreground() or key != secondary_key(pc).casefold():
         return
     lan = None if solo(pc) else lan_chest_session(pc)
     if not gameplay(pc, chest_only=bool(lan)):
@@ -327,10 +326,9 @@ def hold_tick(_viewport, _args, _ret, _func):
     global _last_tick, _started_drop
     if not hold.key:
         return
-    from . import _enabled
     pc = get_pc(possibly_loading=True)
     now = monotonic()
-    if now - _last_tick > 0.75 or not _enabled() or not foreground() or not gameplay(pc, chest_only=bool(hold.lan)):
+    if now - _last_tick > 0.75 or not foreground() or not gameplay(pc, chest_only=bool(hold.lan)):
         reset()
         return
     _last_tick = now
