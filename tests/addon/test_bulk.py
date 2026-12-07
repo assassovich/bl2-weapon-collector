@@ -32,13 +32,15 @@ class Drop:
     def _get_address(self):return id(self)
 
 class Inv:
-    def __init__(self, uid, kind='WillowWeapon', mark=1):
-        self.Class=NS(Name=kind);self.DefinitionData=NS(UniqueId=uid);self.mark=mark;self.bReadied=False
+    def __init__(self, uid, kind='WillowWeapon', mark=1, *, value=20):
+        self.Class=NS(Name=kind);self.DefinitionData=NS(UniqueId=uid, ItemDefinition=NS(bPlayerUseItemOnPickup=kind=='WillowUsableItem'));self.mark=mark;self.bReadied=False
+        self.value=value
     def _get_address(self):return id(self)
     def SetMark(self,mark):self.mark=mark
     def GetMark(self):return self.mark
     def IsMissionWeapon(self):return False
     def CanInventoryBeDroppedByOwner(self):return True
+    def GetMonetaryValueInCurrency(self, currency):return self.value if currency == 0 else 0
 
 class Fixture:
     def __init__(self, drops, old=(), fail=(), capacity=8):
@@ -53,7 +55,7 @@ class Fixture:
     def PickupPickupable(self, drop, _):
         obj=drop.Inventory
         if obj.DefinitionData.UniqueId in self.fail:return
-        self.Backpack.append(Inv(obj.DefinitionData.UniqueId,obj.Class.Name,obj.mark))
+        self.Backpack.append(Inv(obj.DefinitionData.UniqueId,obj.Class.Name,obj.mark,value=obj.value))
         self.drops.remove(drop)
 
 class Journal:
@@ -86,6 +88,19 @@ class BulkContract(unittest.TestCase):
         self.assertEqual(picked,(1,)); self.assertEqual(e.Backpack[0].GetMark(),0)
         self.assertEqual(e.drops,[far,mission,ammo,refused,named]); self.assertEqual(refused.Inventory.GetMark(),1)
 
+    def test_collect_marks_sellable_skin_but_leaves_non_sellable_pickups_alone(self):
+        m = load_bulk()
+        skin = Drop(10, 30, kind='WillowUsableCustomizationItem')
+        no_value = Drop(11, 40, kind='WillowUsableCustomizationItem')
+        no_value.Inventory.value = 0
+        ammo = Drop(12, 20, kind='WillowUsableItem')
+        favorite = Drop(13, 30, kind='WillowUsableCustomizationItem', mark=2)
+        quest = Drop(14, 30, kind='WillowUsableCustomizationItem', mission=True)
+        e = Fixture([no_value, ammo, favorite, quest, skin])
+        self.assertEqual(m.collect(e, e, 1200), (10,))
+        self.assertEqual([(m.uid(x), x.GetMark()) for x in e.Backpack], [(10, 0)])
+        self.assertEqual(e.drops, [no_value, ammo, favorite, quest])
+
     def test_existing_trash_and_duplicate_ids_are_not_harvested(self):
         m=load_bulk(); old=Inv(10,mark=0); dup=Drop(10,20); new=Drop(11,10); e=Fixture([dup,new],[old]);
         self.assertEqual(m.collect(e,e,1500),(11,)); self.assertIs(e.Backpack[0],old); self.assertIn(dup,e.drops)
@@ -102,7 +117,7 @@ class BulkContract(unittest.TestCase):
         loose, ready, second, locked, unrelated, quest, consumable= [Drop(i,40+i) for i in range(1,8)]
         for d in (ready,second,locked,quest,consumable):
             d.Base=source; d.bIsPickupAttachedToSomething=True;d.bPickupAtRest=False;d.ImpactEffectPlayCount=0
-        locked.bPickupable=False;quest.bIsMissionItem=True;consumable.Inventory.Class.Name='WillowUsableItem'
+        locked.bPickupable=False;quest.bIsMissionItem=True;consumable.Inventory=Inv(7,'WillowUsableItem')
         unrelated.Base=neighbor;unrelated.bIsPickupAttachedToSomething=True
         f=Fixture([loose,ready,second,locked,unrelated,quest,consumable])
         finder=getattr(m,'chest_target',lambda *args:None)
@@ -117,6 +132,18 @@ class BulkContract(unittest.TestCase):
         e=Fixture([], [old,new,no_new,normal,unsupported]); known=('model','barrel','known'); c=Journal([known]); rt=workshop({1:['old'],2:['new'],3:['known'],4:['normal']})
         self.assertEqual(m.salvage_new(e,e,(2,3,4,5),rt,c),(2,1))
         self.assertEqual(e.Backpack,[old,normal,unsupported]);self.assertEqual(c.keys,{known,('model','barrel','new')})
+
+    def test_auto_dismantle_leaves_marked_skin_in_backpack(self):
+        m = load_bulk()
+        skin = Inv(9, 'WillowUsableCustomizationItem', mark=0)
+        gear = Inv(10, mark=0)
+        e = Fixture([], [skin, gear])
+        journal = Journal()
+        runtime = workshop({9: ['skin'], 10: ['part']})
+        self.assertEqual(m.salvage_new(e, e, (9, 10), runtime, journal), (1, 1))
+        self.assertEqual(e.Backpack, [skin])
+        self.assertEqual(skin.GetMark(), 0)
+        self.assertEqual(journal.keys, {('model', 'barrel', 'part')})
 
     def test_only_confirmed_lan_host_has_chest_authority(self):
         m=load_bulk(engine_lan=True)

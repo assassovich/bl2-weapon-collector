@@ -103,7 +103,8 @@ class Player(fixtures.Fixture):
 
     def deliver(self, d=None):
         d = d or self.target
-        new = fixtures.Inv(d.Inventory.DefinitionData.UniqueId, d.Inventory.Class.Name, d.Inventory.GetMark())
+        new = fixtures.Inv(d.Inventory.DefinitionData.UniqueId, d.Inventory.Class.Name, d.Inventory.GetMark(),
+                           value=d.Inventory.value)
         self.Backpack.append(new)
         return new
 
@@ -152,6 +153,37 @@ class SinglePickupContract(unittest.TestCase):
         self.assertEqual(self.pc.requested,[('local',self.pc.target,False)])
         self.assertEqual([x.GetMark() for x in self.pc.Backpack],[2,0])
 
+    def test_solo_shows_the_hint_and_picks_up_a_sellable_skin_as_trash(self):
+        self.setup_case(Player(mode=0, public=False))
+        p = self.pc
+        p.target.Inventory.Class.Name = 'WillowUsableCustomizationItem'
+        p.wait_for_delivery = False
+        self.fire(SAW)
+        self.assertEqual(len(p.tooltips), 1)
+        self.assertIn(self.block, self.fire(USE))
+        self.assertEqual(p.requested, [('local', p.target, False)])
+        self.assertEqual([x.GetMark() for x in p.Backpack], [2, 0])
+
+    def test_guest_marks_sellable_skin_only_after_it_reaches_the_backpack(self):
+        self.setup_case()
+        p = self.pc
+        p.target.Inventory.Class.Name = 'WillowUsableCustomizationItem'
+        self.assertIn(self.block, self.fire(USE))
+        self.assertEqual(p.requested, [('server', p.target)])
+        self.assertEqual(p.target.Inventory.GetMark(), 1)
+        result = p.deliver()
+        self.fire(TICK)
+        self.assertEqual(result.GetMark(), 0)
+
+    def test_does_not_offer_trash_pickup_for_a_zero_value_cosmetic(self):
+        self.setup_case()
+        self.pc.target.Inventory.Class.Name = 'WillowUsableCustomizationItem'
+        self.pc.target.Inventory.value = 0
+        self.fire(SAW)
+        self.assertEqual(self.pc.tooltips, [])
+        self.assertNotIn(self.block, self.fire(USE))
+        self.assertEqual(self.pc.requested, [])
+
     def test_online_listen_host_can_pick_up_one_without_a_radius_scan(self):
         self.setup_case(Player(mode=2))
         self.pc.wait_for_delivery=False
@@ -175,7 +207,7 @@ class SinglePickupContract(unittest.TestCase):
         def mission(p): p.target.bIsMissionItem = True
         def remote(p): p.local = False
         def duplicate(p): p.deliver()
-        def consumable(p): p.target.Inventory.Class.Name = 'WillowUsableItem'
+        def consumable(p): p.target.Inventory = fixtures.Inv(113, 'WillowUsableItem')
         def too_far(p): p.target.Location.X = 401
         def not_seen(p): p.CurrentSeenPickupable.ObjectPointer = None
         def no_roster(p): p.WorldInfo.GRI.PRIArray.pop()

@@ -9,7 +9,6 @@ from unrealsdk.hooks import Block, Type
 from unrealsdk.unreal import WeakPointer
 
 from . import bulk, i18n
-from .shop_logic import GEAR
 
 RECEIPT_SECONDS = 2.5
 # The stock reticle must already target the pickup. This additional cap is
@@ -59,15 +58,6 @@ def _session(pc):
     return inv, anchor
 
 
-def _gear_kind(item):
-    if not item or getattr(item, 'bDeleteMe', False) or item.Class.Name not in GEAR:
-        return None
-    kind = str(item.Class.Name)
-    if int(item.GetMark()) == 2 or (kind == 'WillowWeapon' and item.IsMissionWeapon()):
-        return None
-    return kind
-
-
 def _legacy_enabled():
     return any(m.name == 'PickupAsTrash' and m.is_enabled for m in get_ordered_mod_list())
 
@@ -83,7 +73,7 @@ def _offer(pc, inv, drop):
             or bulk.dist_sq(pc.Pawn.Location, drop.Location) > MAX_SEEN_DISTANCE**2):
         return None
     item = drop.Inventory
-    kind = _gear_kind(item)
+    kind = bulk.trash_kind(item)
     if not kind:
         return None
     ident = bulk.uid(item)
@@ -148,7 +138,7 @@ def _settle(pc, now):
     if len(received) != 1:
         return
     item = received[0]
-    if not item.bReadied and item != pc.Pawn.Weapon and _gear_kind(item) == request.kind:
+    if not item.bReadied and item != pc.Pawn.Weapon and bulk.trash_kind(item) == request.kind:
         item.SetMark(bulk.TRASH)
 
 

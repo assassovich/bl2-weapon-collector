@@ -151,6 +151,22 @@ def attached_container(drop):
     return None
 
 
+def trash_kind(item):
+    if not item or getattr(item, 'bDeleteMe', False):
+        return None
+    kind = str(item.Class.Name)
+    if kind not in GEAR:
+        # A non-gear item must be kept in the backpack and have a native cash
+        # value. Do not route ammo, health or currency through trash pickup.
+        definition = getattr(getattr(item, 'DefinitionData', None), 'ItemDefinition', None)
+        if (not definition or getattr(definition, 'bPlayerUseItemOnPickup', True) or getattr(definition, 'bMissionItem', False)
+                or not item.CanInventoryBeDroppedByOwner() or int(item.GetMonetaryValueInCurrency(0)) <= 0):
+            return None
+    if int(item.GetMark()) == 2 or (kind == 'WillowWeapon' and item.IsMissionWeapon()):
+        return None
+    return kind
+
+
 def eligible(drop, chest=None):
     if not drop or not drop.bPickupable or drop.bIsMissionItem or drop.bIsMissionDirector:
         return None
@@ -160,9 +176,7 @@ def eligible(drop, chest=None):
     elif drop.Base or not (drop.bPickupAtRest or drop.ImpactEffectPlayCount >= 1):
         return None
     obj = drop.Inventory
-    if not obj or obj.Class.Name not in GEAR or int(obj.GetMark()) == 2:
-        return None
-    if obj.Class.Name == 'WillowWeapon' and obj.IsMissionWeapon():
+    if not trash_kind(obj):
         return None
     ident = uid(obj)
     return ident if ident else None
@@ -212,9 +226,10 @@ def collect(pc, inv, radius, skip=(), *, chest=None):
         if attempts == WAVE_LIMIT:
             break
         attempts += 1
+        kind = str(drop.Inventory.Class.Name)
         pc.PickupPickupable(drop, False)
         new = [obj for obj in backpack(inv) if uid(obj) == ident]
-        if len(new) == 1 and new[0].Class.Name in GEAR and not new[0].bReadied and int(new[0].GetMark()) != 2:
+        if len(new) == 1 and not new[0].bReadied and trash_kind(new[0]) == kind:
             new[0].SetMark(TRASH)
             if int(new[0].GetMark()) == TRASH:
                 picked.append(ident)
@@ -238,7 +253,7 @@ def salvage_new(pc, inv, picked, runtime, catalog, *, session=None):
     discoveries = set()
     for obj in rows:
         ident = uid(obj)
-        if (ident not in selected or ids[ident] != 1 or obj.bReadied or obj == pc.Pawn.Weapon
+        if (ident not in selected or ids[ident] != 1 or obj.Class.Name not in GEAR or obj.bReadied or obj == pc.Pawn.Weapon
                 or int(obj.GetMark()) != TRASH or not obj.CanInventoryBeDroppedByOwner()):
             continue
         key = runtime.inspect_weapon(obj)
